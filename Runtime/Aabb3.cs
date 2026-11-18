@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using Aurora.Interpolations;
 using UnityEngine;
 
@@ -189,44 +188,24 @@ namespace Aurora.Unity
         /// <summary>
         /// Gets or sets the x component of the minimum value.
         /// </summary>
-        public float MinX
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            readonly get => minX;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            set => minX = value;
-        }
+        public float MinX { readonly get => minX; set => minX = value; }
 
         /// <summary>
         /// Gets or sets the y component of the minimum value.
         /// </summary>
-        public float MinY
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            readonly get => minY;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            set => minY = value;
-        }
+        public float MinY { readonly get => minY; set => minY = value; }
 
         /// <summary>
         /// Gets or sets the z component of the minimum value.
         /// </summary>
-        public float MinZ
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            readonly get => minZ;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            set => minZ = value;
-        }
+        public float MinZ { readonly get => minZ; set => minZ = value; }
 
         /// <summary>
         /// Gets or sets the x component of the center.
         /// </summary>
         public float CenterX
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             readonly get => minX + (maxX - minX) * 0.5f;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 var delta = value - (minX + (maxX - minX) * 0.5f);
@@ -240,9 +219,7 @@ namespace Aurora.Unity
         /// </summary>
         public float CenterY
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             readonly get => minY + (maxY - minY) * 0.5f;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 var delta = value - (minY + (maxY - minY) * 0.5f);
@@ -256,9 +233,7 @@ namespace Aurora.Unity
         /// </summary>
         public float CenterZ
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             readonly get => minZ + (maxZ - minZ) * 0.5f;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 var delta = value - (minZ + (maxZ - minZ) * 0.5f);
@@ -270,44 +245,24 @@ namespace Aurora.Unity
         /// <summary>
         /// Gets or sets the x component of the maximum value.
         /// </summary>
-        public float MaxX
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            readonly get => maxX;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            set => maxX = value;
-        }
+        public float MaxX { readonly get => maxX; set => maxX = value; }
 
         /// <summary>
         /// Gets or sets the y component of the maximum value.
         /// </summary>
-        public float MaxY
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            readonly get => maxY;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            set => maxY = value;
-        }
+        public float MaxY { readonly get => maxY; set => maxY = value; }
 
         /// <summary>
         /// Gets or sets the z component of the maximum value.
         /// </summary>
-        public float MaxZ
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            readonly get => maxZ;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            set => maxZ = value;
-        }
+        public float MaxZ { readonly get => maxZ; set => maxZ = value; }
 
         /// <summary>
         /// Gets or sets the minimum value.
         /// </summary>
         public Vector3 Min
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             readonly get => new(minX, minY, minZ);
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 minX = value.x;
@@ -321,9 +276,7 @@ namespace Aurora.Unity
         /// </summary>
         public Vector3 Center
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             readonly get => new(minX + (maxX - minX) * 0.5f, minY + (maxY - minY) * 0.5f, minZ + (maxZ - minZ) * 0.5f);
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 var deltaX = value.x - (minX + (maxX - minX) * 0.5f);
@@ -343,9 +296,7 @@ namespace Aurora.Unity
         /// </summary>
         public Vector3 Max
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             readonly get => new(maxX, maxY, maxZ);
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 maxX = value.x;
@@ -359,9 +310,7 @@ namespace Aurora.Unity
         /// </summary>
         public Vector3 Size
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             readonly get => new(maxX - minX, maxY - minY, maxZ - minZ);
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 var deltaX = (value.x - (maxX - minX)) * 0.5f;
@@ -381,9 +330,7 @@ namespace Aurora.Unity
         /// </summary>
         public Vector3 Extends
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             readonly get => new((maxX - minX) * 0.5f, (maxY - minY) * 0.5f, (maxZ - minZ) * 0.5f);
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 var deltaX = value.x - (maxX - minX) * 0.5f;
@@ -403,7 +350,6 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="t">The normalized position.</param>
         /// <returns>The actual position.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public readonly Vector3 Lerp(Vector3 t)
         {
             return new Vector3(
@@ -418,7 +364,6 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="point">The actual position.</param>
         /// <returns>The normalized position.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public readonly Vector3 Unlerp(Vector3 point)
         {
             return new Vector3(
@@ -432,7 +377,6 @@ namespace Aurora.Unity
         /// Includes the specified point (ignoring the z component).
         /// </summary>
         /// <param name="point">The point.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Include(Vector2 point)
         {
             var x = point.x;
@@ -447,7 +391,6 @@ namespace Aurora.Unity
         /// Includes the specified point.
         /// </summary>
         /// <param name="point">The point.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Include(Vector3 point)
         {
             var x = point.x;
@@ -465,7 +408,6 @@ namespace Aurora.Unity
         /// Includes the specified another 2D axis-aligned bounding box (without modifying the z component).
         /// </summary>
         /// <param name="other">Another 2D axis-aligned bounding box.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Include(Aabb2 other)
         {
             minX = Mathf.Min(minX, other.MinX);
@@ -478,7 +420,6 @@ namespace Aurora.Unity
         /// Includes the specified another 3D axis-aligned bounding box.
         /// </summary>
         /// <param name="other">Another 3D axis-aligned bounding box.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Include(Aabb3 other)
         {
             minX = Mathf.Min(minX, other.minX);
@@ -494,7 +435,6 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="point">The point.</param>
         /// <returns><see langword="true"/> if this instance contains <paramref name="point"/>; otherwise <see langword="false"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public readonly bool Contains(Vector2 point)
         {
             return minX <= point.x && minY <= point.y && maxX > point.x && maxY > point.y;
@@ -505,7 +445,6 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="point">The point.</param>
         /// <returns><see langword="true"/> if this instance contains <paramref name="point"/>; otherwise <see langword="false"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public readonly bool Contains(Vector3 point)
         {
             return minX <= point.x && minY <= point.y && minZ <= point.z && maxX > point.x && maxY > point.y &&
@@ -517,7 +456,6 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="aabb2">The 2D axis-aligned bounding box.</param>
         /// <returns><see langword="true"/> if this instance contains <paramref name="aabb2"/>; otherwise <see langword="false"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public readonly bool Contains(Aabb2 aabb2)
         {
             return minX <= aabb2.MinX && minY <= aabb2.MinY && maxX >= aabb2.MaxX && maxY >= aabb2.MaxY;
@@ -528,7 +466,6 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="other">Another 3D axis-aligned bounding box.</param>
         /// <returns><see langword="true"/> if this instance contains <paramref name="other"/>; otherwise <see langword="false"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public readonly bool Contains(Aabb3 other)
         {
             return minX <= other.minX && minY <= other.minY && minZ <= other.minZ && maxX >= other.maxX &&
@@ -540,7 +477,6 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="aabb2">The 2D axis-aligned bounding box.</param>
         /// <returns><see langword="true"/> if this instance overlaps <paramref name="aabb2"/>; otherwise <see langword="false"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public readonly bool Overlaps(Aabb2 aabb2)
         {
             return minX <= aabb2.MaxX && minY <= aabb2.MaxY && maxX >= aabb2.MinX && maxY >= aabb2.MinY;
@@ -551,7 +487,6 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="other">Another 3D axis-aligned bounding box.</param>
         /// <returns><see langword="true"/> if this instance overlaps <paramref name="other"/>; otherwise <see langword="false"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public readonly bool Overlaps(Aabb3 other)
         {
             return minX <= other.maxX && minY <= other.maxY && minZ <= other.maxZ && maxX >= other.minX &&

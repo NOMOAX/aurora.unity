@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using Aurora.Pooling;
 using UnityEngine;
 
@@ -40,7 +39,6 @@ namespace Aurora.Unity.Collections
         /// <exception cref="ArgumentNullException"><paramref name="createNodeHandler"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">The root node created by calling <paramref name="createNodeHandler"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentOutOfRangeException">Any component of <paramref name="aabb3"/> is not a number or is infinity, or <paramref name="levels"/> is less than 1, or <paramref name="maxElements"/> is less than 1.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected Octree(ICreateNodeHandler createNodeHandler, Aabb3 aabb3, int levels, int maxElements)
         {
             if (createNodeHandler is null)
@@ -77,29 +75,17 @@ namespace Aurora.Unity.Collections
         /// <summary>
         /// Gets the root node.
         /// </summary>
-        public Node RootNode
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _rootNode;
-        }
+        public Node RootNode { get => _rootNode; }
 
         /// <summary>
         /// Gets the range.
         /// </summary>
-        public Aabb3 Aabb3
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _aabb3;
-        }
+        public Aabb3 Aabb3 { get => _aabb3; }
 
         /// <summary>
         /// Gets the maximum number of node levels.
         /// </summary>
-        public int Levels
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _levels;
-        }
+        public int Levels { get => _levels; }
 
         /// <summary>
         /// Gets the maximum number of elements a single node directly holds.
@@ -111,11 +97,7 @@ namespace Aurora.Unity.Collections
         /// <item><description>An element cannot be contained by any child node, or can be contained by multiple child nodes simultaneously</description></item>
         /// </list>
         /// </remarks>
-        public int MaxElements
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _maxElements;
-        }
+        public int MaxElements { get => _maxElements; }
 
         /// <summary>
         /// Determines whether the octree contains the position of the specified element.
@@ -123,7 +105,6 @@ namespace Aurora.Unity.Collections
         /// <param name="element">The element.</param>
         /// <returns><see langword="true"/> if the octree contains <see cref="IOctreeElement{TPosition}.Position"/> of <paramref name="element"/>; otherwise <see langword="false"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="element"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool Contains(IOctreeElement<TElementPosition> element)
         {
             if (element is null)
@@ -138,7 +119,6 @@ namespace Aurora.Unity.Collections
         /// </summary>
         /// <param name="elementPosition">The position.</param>
         /// <returns><see langword="true"/> if the octree contains <paramref name="elementPosition"/>; otherwise <see langword="false"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool Contains(TElementPosition elementPosition)
         {
             return _rootNode.Contains(elementPosition);
@@ -150,7 +130,6 @@ namespace Aurora.Unity.Collections
         /// <param name="element">The element to add to the octree.</param>
         /// <returns><see langword="true"/> if successfully added to the octree; otherwise <see langword="false"/>, the reason for failure is "even the octree root node cannot hold the element to add to the octree".</returns>
         /// <exception cref="ArgumentNullException"><paramref name="element"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool Add(IOctreeElement<TElementPosition> element)
         {
             if (element is null)
@@ -173,7 +152,6 @@ namespace Aurora.Unity.Collections
         /// <param name="results">The list used to hold the results.</param>
         /// <exception cref="ArgumentOutOfRangeException">Any component of <paramref name="center"/> is not a number or is infinity, or <paramref name="radius"/> is not a number or is negative or is positive infinity.</exception>
         /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void GetElementsInSphere(Vector3 center, float radius, List<IOctreeElement<TElementPosition>> results)
         {
             if (center.x is float.NaN || float.IsInfinity(center.x) || center.y is float.NaN ||
@@ -199,7 +177,6 @@ namespace Aurora.Unity.Collections
         /// <param name="results">The list used to hold the results.</param>
         /// <exception cref="ArgumentOutOfRangeException">Any component of <paramref name="aabb3"/> is not a number or is infinity.</exception>
         /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void GetElementsInAabb3(Aabb3 aabb3, List<IOctreeElement<TElementPosition>> results)
         {
             if (aabb3.MinX is float.NaN || float.IsInfinity(aabb3.MinX) || aabb3.MaxX is float.NaN ||
@@ -244,39 +221,23 @@ namespace Aurora.Unity.Collections
             /// <summary>
             /// Gets the octree that this node belongs to.
             /// </summary>
-            public Octree<TElementPosition> Tree
-            {
-                [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                get => _tree;
-            }
+            public Octree<TElementPosition> Tree { get => _tree; }
 
             /// <summary>
             /// Gets the parent node.
             /// </summary>
-            public Node Parent
-            {
-                [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                get => _parent;
-            }
+            public Node Parent { get => _parent; }
 
             /// <summary>
             /// Gets the level.
             /// </summary>
             /// <remarks>The root node level is 0.</remarks>
-            public int Level
-            {
-                [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                get => _level;
-            }
+            public int Level { get => _level; }
 
             /// <summary>
             /// Gets the range.
             /// </summary>
-            public Aabb3 Aabb3
-            {
-                [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                get => _aabb3;
-            }
+            public Aabb3 Aabb3 { get => _aabb3; }
 
             /// <summary>
             /// Gets the number of elements held (directly and indirectly).
@@ -303,7 +264,6 @@ namespace Aurora.Unity.Collections
             /// <param name="element">The element.</param>
             /// <returns><see langword="true"/> if the octree node contains <see cref="IOctreeElement{TPosition}.Position"/> of <paramref name="element"/>; otherwise <see langword="false"/>.</returns>
             /// <exception cref="ArgumentNullException"><paramref name="element"/> is <see langword="null"/>.</exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public bool Contains(IOctreeElement<TElementPosition> element)
             {
                 if (element is null)
@@ -318,7 +278,6 @@ namespace Aurora.Unity.Collections
             /// </summary>
             /// <param name="elementPosition">The position.</param>
             /// <returns><see langword="true"/> if the octree node contains <paramref name="elementPosition"/>; otherwise <see langword="false"/>.</returns>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public bool Contains(TElementPosition elementPosition)
             {
                 return Contains(_aabb3, elementPosition);
@@ -337,7 +296,6 @@ namespace Aurora.Unity.Collections
             /// </summary>
             /// <param name="results">The list used to hold the results.</param>
             /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void GetElements(List<IOctreeElement<TElementPosition>> results)
             {
                 if (results is null)
@@ -353,7 +311,6 @@ namespace Aurora.Unity.Collections
             /// <param name="results">The list used to hold the results.</param>
             /// <typeparam name="T">The type of the child elements.</typeparam>
             /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void GetElements<T>(List<T> results) where T : IOctreeElement<TElementPosition>
             {
                 if (results is null)
@@ -375,7 +332,6 @@ namespace Aurora.Unity.Collections
             /// <param name="results">The array used to hold the results.</param>
             /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
             /// <exception cref="ArgumentException">The length of <paramref name="results"/> is less than 8, so the results cannot be stored in it.</exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void GetChildren(Node[] results)
             {
                 if (results is null)
@@ -401,7 +357,6 @@ namespace Aurora.Unity.Collections
             /// <param name="results">The list used to hold the results.</param>
             /// <exception cref="ArgumentOutOfRangeException">Any component of <paramref name="center"/> is not a number or is infinity, or <paramref name="radius"/> is not a number or is negative or is positive infinity.</exception>
             /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void GetElementsInSphere(
                 Vector3                                center,
                 float                                  radius,
@@ -458,7 +413,6 @@ namespace Aurora.Unity.Collections
             /// <param name="results">The list used to hold the results.</param>
             /// <exception cref="ArgumentOutOfRangeException">Any component of <paramref name="aabb3"/> is not a number or is infinity.</exception>
             /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void GetElementsInAabb3(Aabb3 aabb3, List<IOctreeElement<TElementPosition>> results)
             {
                 if (aabb3.MinX is float.NaN || float.IsInfinity(aabb3.MinX) || aabb3.MaxX is float.NaN ||
@@ -610,7 +564,6 @@ namespace Aurora.Unity.Collections
             /// <br/>
             /// Please use the latest value of the parameter at the time <see cref="IOctreeElement{TPosition}.SetOwner"/> was executed.
             /// </exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void Remove(IOctreeElement<TElementPosition> element)
             {
                 if (element is null)
@@ -625,7 +578,6 @@ namespace Aurora.Unity.Collections
                 OnElementRemoved();
             }
 
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             private void OnElementRemoved()
             {
                 if (Count > _tree._maxElements)

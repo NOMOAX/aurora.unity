@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Aurora.Collections;
@@ -237,59 +236,33 @@ namespace Aurora.Unity.UI
         /// <summary>
         /// Gets the controller.
         /// </summary>
-        public IScrollViewController Controller
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _controller;
-        }
+        public IScrollViewController Controller { get => _controller; }
 
         /// <summary>
         /// Gets the scroll area.
         /// </summary>
-        public ScrollRect ScrollRect
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => scrollRect;
-        }
+        public ScrollRect ScrollRect { get => scrollRect; }
 
         /// <summary>
         /// Gets the viewport size.
         /// </summary>
-        public float ViewportSize
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => GetViewportSize();
-        }
+        public float ViewportSize { get => GetViewportSize(); }
 
         /// <summary>
         /// Gets the content size.
         /// </summary>
-        public float ContentSize
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => GetContentSize();
-        }
+        public float ContentSize { get => GetContentSize(); }
 
         /// <summary>
         /// Gets the size by which the content exceeds the viewport.
         /// </summary>
         /// <remarks>If <see cref="ContentSize"/> is less than or equal to <see cref="ViewportSize"/>, it is 0.</remarks>
-        public float OverflowedContentSize
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => GetOverflowedContentSize();
-        }
+        public float OverflowedContentSize { get => GetOverflowedContentSize(); }
 
         /// <summary>
         /// Gets or sets the content position.
         /// </summary>
-        public float ContentPosition
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => GetContentPosition();
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            set => SetContentPosition(value);
-        }
+        public float ContentPosition { get => GetContentPosition(); set => SetContentPosition(value); }
 
         /// <summary>
         /// Gets or sets the normalized scroll position.
@@ -301,9 +274,7 @@ namespace Aurora.Unity.UI
         /// </remarks>
         public double NormalizedScrollPosition
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get => GetNormalizedScrollPosition();
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set => SetNormalizedScrollPosition(value);
         }
 
@@ -314,9 +285,7 @@ namespace Aurora.Unity.UI
         /// <exception cref="NotSupportedException">At least one component of <paramref name="value"/> is negative.</exception>
         public RectOffset Padding
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get => padding;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 if (value == null)
@@ -361,9 +330,7 @@ namespace Aurora.Unity.UI
         /// <exception cref="NotSupportedException"><paramref name="value"/> does not satisfy "greater than or equal to 0".</exception>
         public float Spacing
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get => spacing;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 if (!(value >= 0))
@@ -389,9 +356,7 @@ namespace Aurora.Unity.UI
         /// <remarks>For a horizontal scroll view, the item height fills the content height; for a vertical scroll view, the item width fills the content width.</remarks>
         public bool ChildForceExpandSize
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get => childForceExpandSize;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 if (childForceExpandSize == value)
@@ -409,18 +374,13 @@ namespace Aurora.Unity.UI
         /// <summary>
         /// Gets the index of the first active item. If there is no active item, returns -1.
         /// </summary>
-        public int FirstActiveIndex
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _activeItems.TryPeekFirst(out var item) ? item.index : -1;
-        }
+        public int FirstActiveIndex { get => _activeItems.TryPeekFirst(out var item) ? item.index : -1; }
 
         /// <summary>
         /// Gets the index of the first visible item. If there is no visible item, returns -1.
         /// </summary>
         public int FirstVisibleIndex
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
                 var contentBeginPosition = InternalConvertNormalizedViewportPositionToContentPosition(0);
@@ -443,7 +403,6 @@ namespace Aurora.Unity.UI
         /// </summary>
         public int LastVisibleIndex
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
                 var contentEndPosition = InternalConvertNormalizedViewportPositionToContentPosition(1);
@@ -464,29 +423,19 @@ namespace Aurora.Unity.UI
         /// <summary>
         /// Gets the index of the last active item. If there is no active item, returns -1.
         /// </summary>
-        public int LastActiveIndex
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _activeItems.TryPeekLast(out var item) ? item.index : -1;
-        }
+        public int LastActiveIndex { get => _activeItems.TryPeekLast(out var item) ? item.index : -1; }
 
         /// <summary>
         /// Gets the number of items.
         /// </summary>
-        public int ItemCount
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _itemCount;
-        }
+        public int ItemCount { get => _itemCount; }
 
         /// <summary>
         /// Gets or sets the visibility of the scrollbar.
         /// </summary>
         public ScrollbarVisibility ScrollbarVisibility
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get => scrollbarVisibility;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 if (scrollbarVisibility == value)
@@ -504,20 +453,12 @@ namespace Aurora.Unity.UI
         /// <summary>
         /// Whether it is currently being dragged.
         /// </summary>
-        public bool Dragging
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _dragging;
-        }
+        public bool Dragging { get => _dragging; }
 
         /// <summary>
         /// Whether a tween animation is currently playing.
         /// </summary>
-        public bool Tweening
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => IsTweening();
-        }
+        public bool Tweening { get => IsTweening(); }
 
         /// <summary>
         /// Returns the scrolling-direction component of <paramref name="vector2"/>.
@@ -562,31 +503,26 @@ namespace Aurora.Unity.UI
         /// <remarks>This is usually done to prevent <see cref="UnityEngine.UI.ScrollRect"/> from modifying the scrollbar visibility.</remarks>
         protected abstract void SetScrollRectScrollbar(ScrollRect sr, Scrollbar sb);
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private float GetViewportSize()
         {
             return Get(viewport.rect.size);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private float GetContentSize()
         {
             return Get(content.rect.size);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private float GetOverflowedContentSize()
         {
             return Mathf.Max(GetContentSize() - GetViewportSize(), 0);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private float GetContentPosition()
         {
             return GetContentPosition(content.anchoredPosition);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void SetContentPosition(float contentPosition)
         {
             content.anchoredPosition = SetContentPosition(content.anchoredPosition, contentPosition);
@@ -595,13 +531,11 @@ namespace Aurora.Unity.UI
 #endif
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private double GetNormalizedScrollPosition()
         {
             return InternalConvertContentPositionToNormalizedScrollPosition(GetContentPosition());
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void SetNormalizedScrollPosition(double normalizedScrollPosition)
         {
             SetContentPosition(InternalConvertNormalizedScrollPositionToContentPosition(normalizedScrollPosition));
@@ -616,7 +550,6 @@ namespace Aurora.Unity.UI
         /// <remarks>Active items are refreshed in the callback registered by this class to <see cref="ScrollRect.onValueChanged">ScrollRect.onValueChanged</see>; if you need the latest active items immediately after calling <see cref="set_ContentPosition"/> or <see cref="set_NormalizedScrollPosition"/>, use <see cref="Refresh"/> to refresh manually.</remarks>
         public ScrollViewItem this[int index]
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
                 if (index < 0 || index >= _itemCount)
@@ -659,7 +592,6 @@ namespace Aurora.Unity.UI
         /// <param name="index">The index.</param>
         /// <returns>The begin (content) position of the item.</returns>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="index"/> is less than 0, or greater than or equal to <see cref="ItemCount"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public float GetItemBeginPosition(int index)
         {
             if (index < 0 || index >= _itemCount)
@@ -669,7 +601,6 @@ namespace Aurora.Unity.UI
             return InternalGetItemBeginPosition(index);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private float InternalGetItemBeginPosition(int index)
         {
             return _itemPositions[index * 2];
@@ -681,7 +612,6 @@ namespace Aurora.Unity.UI
         /// <param name="index">The index.</param>
         /// <returns>The end (content) position of the item.</returns>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="index"/> is less than 0, or greater than or equal to <see cref="ItemCount"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public float GetItemEndPosition(int index)
         {
             if (index < 0 || index >= _itemCount)
@@ -691,7 +621,6 @@ namespace Aurora.Unity.UI
             return InternalGetItemEndPosition(index);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private float InternalGetItemEndPosition(int index)
         {
             return _itemPositions[index * 2 + 1];
@@ -701,7 +630,6 @@ namespace Aurora.Unity.UI
         /// Sets the controller, keeps the current content position, and reloads.
         /// </summary>
         /// <param name="controller">The controller.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void SetControllerAndReload(IScrollViewController controller)
         {
             _controller = controller;
@@ -713,7 +641,6 @@ namespace Aurora.Unity.UI
         /// </summary>
         /// <param name="controller">The controller.</param>
         /// <param name="contentPosition">The content position.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void SetControllerAndReloadWithContentPosition(IScrollViewController controller, float contentPosition)
         {
             _controller = controller;
@@ -725,7 +652,6 @@ namespace Aurora.Unity.UI
         /// </summary>
         /// <param name="controller">The controller.</param>
         /// <param name="normalizedScrollPosition">The normalized scroll position.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void SetControllerAndReloadWithNormalizedScrollPosition(
             IScrollViewController controller,
             float                 normalizedScrollPosition)
@@ -738,7 +664,6 @@ namespace Aurora.Unity.UI
         /// Keeps the current content position and reloads.
         /// </summary>
         /// <remarks>The caller should ensure this is called once immediately after model data changes.</remarks>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Reload()
         {
             InternalReload();
@@ -749,7 +674,6 @@ namespace Aurora.Unity.UI
         /// </summary>
         /// <param name="contentPosition">The content position.</param>
         /// <remarks>The caller should ensure this is called once immediately after model data changes.</remarks>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ReloadWithContentPosition(float contentPosition)
         {
             InternalReloadWithContentPosition(contentPosition);
@@ -760,7 +684,6 @@ namespace Aurora.Unity.UI
         /// </summary>
         /// <param name="normalizedScrollPosition">The normalized scroll position.</param>
         /// <remarks>The caller should ensure this is called once immediately after model data changes.</remarks>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ReloadWithNormalizedScrollPosition(double normalizedScrollPosition)
         {
             InternalReloadWithNormalizedScrollPosition(normalizedScrollPosition);
@@ -812,13 +735,11 @@ namespace Aurora.Unity.UI
         /// Recycles items out of range, adds items newly entering the range, and refreshes the scrollbar visibility.
         /// </summary>
         /// <remarks>This method is called when the <see cref="ScrollRect.onValueChanged"/> event is raised.</remarks>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Refresh()
         {
             InternalRefresh();
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void InternalRefresh()
         {
             var activeContentBeginPosition = InternalConvertNormalizedViewportPositionToContentPosition(0) -
@@ -851,7 +772,6 @@ namespace Aurora.Unity.UI
             RefreshScrollbarVisibility();
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private bool ReturnAllItems()
         {
             if (_activeItems.TryDequeueLast(out var item))
@@ -913,7 +833,6 @@ namespace Aurora.Unity.UI
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void RefreshContentSize()
         {
             content.sizeDelta = Set(
@@ -922,7 +841,6 @@ namespace Aurora.Unity.UI
             );
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void AddItems()
         {
             var activeContentBeginPosition = InternalConvertNormalizedViewportPositionToContentPosition(0) -
@@ -1008,7 +926,6 @@ namespace Aurora.Unity.UI
             SetMinSize(trailingPlaceholder, trailingPlaceholderSize);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void RefreshScrollbarVisibility()
         {
             if (!scrollbar)
@@ -1033,7 +950,6 @@ namespace Aurora.Unity.UI
         /// <summary>
         /// Stops the tween animation.
         /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void StopTween()
         {
             if (IsActive())
@@ -1044,7 +960,6 @@ namespace Aurora.Unity.UI
             InternalStopTween();
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void InternalStopTween()
         {
             if (!IsTweening())
@@ -1067,7 +982,6 @@ namespace Aurora.Unity.UI
 #endif
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private bool IsTweening()
         {
             return _tweenTokenSource != null;
@@ -1084,7 +998,6 @@ namespace Aurora.Unity.UI
         /// <seealso cref="snapSpeed"/>
         /// <seealso cref="snapDuration"/>
         /// <seealso cref="snapInterpolation"/>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Snap()
         {
             if (IsActive())
@@ -1217,7 +1130,6 @@ namespace Aurora.Unity.UI
             await new PlayerLoopPhaseAwaitable(PlayerLoopPhase.LateUpdated, cancellationToken);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double Clamp01(double value)
         {
             return value switch
@@ -1228,25 +1140,21 @@ namespace Aurora.Unity.UI
             };
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void EnableValueChangeCounter()
         {
             _valueChangeCounter.Change(1, -1);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void DisableValueChangeCounter()
         {
             _valueChangeCounter.Change(-1, -1);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void EnableScrollTimer()
         {
             _scrollTimer.Change(TimeSpan.FromSeconds(scrollSnapDelay), Timeout.InfiniteTimeSpan);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void DisableScrollTimer()
         {
             _scrollTimer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
@@ -1331,7 +1239,6 @@ namespace Aurora.Unity.UI
         /// </summary>
         /// <param name="contentPosition">The content position.</param>
         /// <returns>The index of the item closest to <paramref name="contentPosition"/> if the item count is greater than 0; otherwise -1.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public int FindClosestIndex(float contentPosition)
         {
             return InternalFindClosestIndex(contentPosition);
@@ -1422,7 +1329,6 @@ namespace Aurora.Unity.UI
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private bool ReturnItemsBefore(int index)
         {
             if (_activeItems.TryPeekFirst(out var item) && item.index < index)
@@ -1437,7 +1343,6 @@ namespace Aurora.Unity.UI
             return false;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private bool ReturnItemsAfter(int index)
         {
             if (_activeItems.TryPeekLast(out var item) && item.index > index)
@@ -1476,7 +1381,6 @@ namespace Aurora.Unity.UI
             return item;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void AddFirstItem(int index)
         {
             var item = GetItem(index, out var isNewCreated);
@@ -1486,7 +1390,6 @@ namespace Aurora.Unity.UI
             item.OnGet(isNewCreated);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void AddLastItem(int index)
         {
             var item = GetItem(index, out var isNewCreated);
@@ -1496,7 +1399,6 @@ namespace Aurora.Unity.UI
             item.OnGet(isNewCreated);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void ReturnItem(ScrollViewItem item, bool isBeingDestroyed)
         {
             if (item.visible)
@@ -1521,7 +1423,6 @@ namespace Aurora.Unity.UI
         }
 
 #if UNITY_EDITOR
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private string GetItemNameSafe(ScrollViewItem item)
         {
             if (!item)
@@ -1542,7 +1443,6 @@ namespace Aurora.Unity.UI
         /// <summary>
         /// Converts a content position to a normalized viewport position.
         /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public float ConvertContentPositionToNormalizedViewportPosition(float contentPosition)
         {
             return InternalConvertContentPositionToNormalizedViewportPosition(contentPosition);
@@ -1551,7 +1451,6 @@ namespace Aurora.Unity.UI
         /// <summary>
         /// Converts a normalized viewport position to a content position.
         /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public float ConvertNormalizedViewportPositionToContentPosition(float normalizedViewportPosition)
         {
             return InternalConvertNormalizedViewportPositionToContentPosition(normalizedViewportPosition);
@@ -1560,7 +1459,6 @@ namespace Aurora.Unity.UI
         /// <summary>
         /// Converts a content position to a normalized scroll position.
         /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public double ConvertContentPositionToNormalizedScrollPosition(float contentPosition)
         {
             return InternalConvertContentPositionToNormalizedScrollPosition(contentPosition);
@@ -1569,13 +1467,11 @@ namespace Aurora.Unity.UI
         /// <summary>
         /// Converts a normalized scroll position to a content position.
         /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public float ConvertNormalizedScrollPositionToContentPosition(double normalizedScrollPosition)
         {
             return InternalConvertNormalizedScrollPositionToContentPosition(normalizedScrollPosition);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private float InternalConvertContentPositionToNormalizedViewportPosition(float contentPosition)
         {
             var contentBeginPosition = GetContentPosition();
@@ -1587,7 +1483,6 @@ namespace Aurora.Unity.UI
             );
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private float InternalConvertNormalizedViewportPositionToContentPosition(float normalizedViewportPosition)
         {
             var contentBeginPosition = GetContentPosition();
@@ -1599,14 +1494,12 @@ namespace Aurora.Unity.UI
             );
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private double InternalConvertContentPositionToNormalizedScrollPosition(float contentPosition)
         {
             var overflowedContentSize = GetOverflowedContentSize();
             return overflowedContentSize == 0 ? 0 : contentPosition / overflowedContentSize;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private float InternalConvertNormalizedScrollPositionToContentPosition(double normalizedScrollPosition)
         {
             var overflowedContentSize = GetOverflowedContentSize();
@@ -1729,7 +1622,6 @@ namespace Aurora.Unity.UI
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void LimitSpeed()
         {
             if (speedLimit > 0 && Get(scrollRect.velocity) is var velocity && Mathf.Abs(velocity) is var speed &&
@@ -1786,7 +1678,6 @@ namespace Aurora.Unity.UI
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void OnValueChangeCounterTriggered()
         {
             Assert.IsFalse(IsTweening());
@@ -1806,7 +1697,6 @@ namespace Aurora.Unity.UI
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void OnScrollTimerTriggered()
         {
             Assert.IsFalse(IsTweening());

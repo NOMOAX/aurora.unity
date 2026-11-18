@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -19,7 +18,6 @@ namespace Aurora.Unity
         /// <param name="texture">The 2D texture.</param>
         /// <returns>Whether <paramref name="texture"/> is the default red question-mark 8x8 texture.</returns>
         /// <exception cref="System.ArgumentNullException"><paramref name="texture"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static unsafe bool IsRedQuestionMarkTexture(Texture2D texture)
         {
             if (!texture)
@@ -39,7 +37,6 @@ namespace Aurora.Unity
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static byte[] GetRawRedQuestionMarkTextureData()
         {
             var redQuestionMarkTexture = GetRedQuestionMarkTexture();
@@ -53,7 +50,6 @@ namespace Aurora.Unity
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Texture2D GetRedQuestionMarkTexture()
         {
             var texture2D = new Texture2D(0, 0);

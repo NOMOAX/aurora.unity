@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Aurora.Unity
@@ -17,7 +16,6 @@ namespace Aurora.Unity
         /// <returns>The position in world space of the point whose normalized position in <paramref name="spriteRenderer"/> is <paramref name="normalizedPosition"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="spriteRenderer"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">The <see cref="SpriteRenderer.sprite"/> value of <paramref name="spriteRenderer"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector3 NormalizedToWorldPosition(SpriteRenderer spriteRenderer, Vector2 normalizedPosition)
         {
             if (!spriteRenderer)
@@ -27,7 +25,6 @@ namespace Aurora.Unity
             return InternalNormalizedToWorldPosition(spriteRenderer, normalizedPosition);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Vector3 InternalNormalizedToWorldPosition(
             SpriteRenderer spriteRenderer,
             Vector2        normalizedPosition)
@@ -44,7 +41,6 @@ namespace Aurora.Unity
         /// <returns>The position in <paramref name="spriteRenderer"/>'s local coordinate system of the point whose normalized position in <paramref name="spriteRenderer"/> is <paramref name="normalizedPosition"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="spriteRenderer"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">The <see cref="SpriteRenderer.sprite"/> value of <paramref name="spriteRenderer"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 NormalizedToLocalPosition(SpriteRenderer spriteRenderer, Vector2 normalizedPosition)
         {
             if (!spriteRenderer)
@@ -54,7 +50,6 @@ namespace Aurora.Unity
             return InternalNormalizedToLocalPosition(spriteRenderer, normalizedPosition);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Vector2 InternalNormalizedToLocalPosition(
             SpriteRenderer spriteRenderer,
             Vector2        normalizedPosition)
@@ -87,7 +82,6 @@ namespace Aurora.Unity
         /// </list>
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="spriteRenderer"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 GetFlipMultiplier(SpriteRenderer spriteRenderer)
         {
             if (!spriteRenderer)
@@ -97,7 +91,6 @@ namespace Aurora.Unity
             return InternalGetFlipMultiplier(spriteRenderer);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Vector2 InternalGetFlipMultiplier(SpriteRenderer spriteRenderer)
         {
             return new Vector2(spriteRenderer.flipX ? -1 : 1, spriteRenderer.flipY ? -1 : 1);

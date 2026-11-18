@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -74,7 +73,6 @@ namespace Aurora.Unity
         /// </remarks>
         public static CancellationToken ExitToken
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
 #if UNITY_EDITOR
@@ -90,11 +88,7 @@ namespace Aurora.Unity
         /// <summary>
         /// Gets a value indicating whether the current thread is the Unity main thread.
         /// </summary>
-        public static bool OnUnityMainThread
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => System.Environment.CurrentManagedThreadId == UnityMainThreadId;
-        }
+        public static bool OnUnityMainThread { get => System.Environment.CurrentManagedThreadId == UnityMainThreadId; }
 
         /// <summary>
         /// Gets a value indicating whether the current environment is the editor environment with the pro skin.
@@ -121,34 +115,23 @@ namespace Aurora.Unity
         /// </summary>
         public static string Clipboard
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get => GUIUtility.systemCopyBuffer;
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set => GUIUtility.systemCopyBuffer = value;
         }
 
         /// <summary>
         /// The screen size.
         /// </summary>
-        public static Vector2Int ScreenSize
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => new(Screen.width, Screen.height);
-        }
+        public static Vector2Int ScreenSize { get => new(Screen.width, Screen.height); }
 
         /// <summary>
         /// The screen aspect ratio.
         /// </summary>
-        public static float ScreenAspectRatio
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => (float)Screen.width / Screen.height;
-        }
+        public static float ScreenAspectRatio { get => (float)Screen.width / Screen.height; }
 
         /// <summary>
         /// Quits this program.
         /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void QuitApplication()
         {
 #if UNITY_EDITOR
@@ -162,7 +145,6 @@ namespace Aurora.Unity
         /// Quits this program.
         /// </summary>
         /// <param name="exitCode">The exit code.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void QuitApplication(int exitCode)
         {
 #if UNITY_EDITOR

@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 
 namespace Aurora.Unity
 {
@@ -25,10 +24,6 @@ namespace Aurora.Unity
         /// <summary>
         /// The default value passed in from the constructor.
         /// </summary>
-        public TValue DefaultValue
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _defaultValue;
-        }
+        public TValue DefaultValue { get => _defaultValue; }
     }
 }

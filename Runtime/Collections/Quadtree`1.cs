@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using Aurora.Pooling;
 using UnityEngine;
 
@@ -40,7 +39,6 @@ namespace Aurora.Unity.Collections
         /// <exception cref="ArgumentNullException"><paramref name="createNodeHandler"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">The root node created by calling <paramref name="createNodeHandler"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentOutOfRangeException">Any component of <paramref name="aabb2"/> is not a number or is infinity, or <paramref name="levels"/> is less than 1, or <paramref name="maxElements"/> is less than 1.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected Quadtree(ICreateNodeHandler createNodeHandler, Aabb2 aabb2, int levels, int maxElements)
         {
             if (createNodeHandler is null)
@@ -76,29 +74,17 @@ namespace Aurora.Unity.Collections
         /// <summary>
         /// Gets the root node.
         /// </summary>
-        public Node RootNode
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _rootNode;
-        }
+        public Node RootNode { get => _rootNode; }
 
         /// <summary>
         /// Gets the range.
         /// </summary>
-        public Aabb2 Aabb2
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _aabb2;
-        }
+        public Aabb2 Aabb2 { get => _aabb2; }
 
         /// <summary>
         /// Gets the maximum number of node levels.
         /// </summary>
-        public int Levels
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _levels;
-        }
+        public int Levels { get => _levels; }
 
         /// <summary>
         /// Gets the maximum number of elements a single node directly holds.
@@ -110,11 +96,7 @@ namespace Aurora.Unity.Collections
         /// <item><description>An element cannot be contained by any child node, or can be contained by multiple child nodes simultaneously</description></item>
         /// </list>
         /// </remarks>
-        public int MaxElements
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _maxElements;
-        }
+        public int MaxElements { get => _maxElements; }
 
         /// <summary>
         /// Determines whether the quadtree contains the position of the specified element.
@@ -122,7 +104,6 @@ namespace Aurora.Unity.Collections
         /// <param name="element">The element.</param>
         /// <returns><see langword="true"/> if the quadtree contains <see cref="IQuadtreeElement{TPosition}.Position"/> of <paramref name="element"/>; otherwise <see langword="false"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="element"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool Contains(IQuadtreeElement<TElementPosition> element)
         {
             if (element is null)
@@ -137,7 +118,6 @@ namespace Aurora.Unity.Collections
         /// </summary>
         /// <param name="elementPosition">The position.</param>
         /// <returns><see langword="true"/> if the quadtree contains <paramref name="elementPosition"/>; otherwise <see langword="false"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool Contains(TElementPosition elementPosition)
         {
             return _rootNode.Contains(elementPosition);
@@ -149,7 +129,6 @@ namespace Aurora.Unity.Collections
         /// <param name="element">The element to add to the quadtree.</param>
         /// <returns><see langword="true"/> if successfully added to the quadtree; otherwise <see langword="false"/>, the reason for failure is "even the quadtree root node cannot hold the element to add to the quadtree".</returns>
         /// <exception cref="ArgumentNullException"><paramref name="element"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool Add(IQuadtreeElement<TElementPosition> element)
         {
             if (element is null)
@@ -172,7 +151,6 @@ namespace Aurora.Unity.Collections
         /// <param name="results">The list used to hold the results.</param>
         /// <exception cref="ArgumentOutOfRangeException">Any component of <paramref name="center"/> is not a number or is infinity, or <paramref name="radius"/> is not a number or is negative or is positive infinity.</exception>
         /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void GetElementsInCircle(Vector2 center, float radius, List<IQuadtreeElement<TElementPosition>> results)
         {
             if (center.x is float.NaN || float.IsInfinity(center.x) || center.y is float.NaN ||
@@ -198,7 +176,6 @@ namespace Aurora.Unity.Collections
         /// <param name="results">The list used to hold the results.</param>
         /// <exception cref="ArgumentOutOfRangeException">Any component of <paramref name="aabb2"/> is not a number or is infinity.</exception>
         /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void GetElementsInAabb2(Aabb2 aabb2, List<IQuadtreeElement<TElementPosition>> results)
         {
             if (aabb2.MinX is float.NaN || float.IsInfinity(aabb2.MinX) || aabb2.MaxX is float.NaN ||
@@ -242,39 +219,23 @@ namespace Aurora.Unity.Collections
             /// <summary>
             /// Gets the quadtree that this node belongs to.
             /// </summary>
-            public Quadtree<TElementPosition> Tree
-            {
-                [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                get => _tree;
-            }
+            public Quadtree<TElementPosition> Tree { get => _tree; }
 
             /// <summary>
             /// Gets the parent node.
             /// </summary>
-            public Node Parent
-            {
-                [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                get => _parent;
-            }
+            public Node Parent { get => _parent; }
 
             /// <summary>
             /// Gets the level.
             /// </summary>
             /// <remarks>The root node level is 0.</remarks>
-            public int Level
-            {
-                [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                get => _level;
-            }
+            public int Level { get => _level; }
 
             /// <summary>
             /// Gets the range.
             /// </summary>
-            public Aabb2 Aabb2
-            {
-                [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                get => _aabb2;
-            }
+            public Aabb2 Aabb2 { get => _aabb2; }
 
             /// <summary>
             /// Gets the number of elements held (directly and indirectly).
@@ -301,7 +262,6 @@ namespace Aurora.Unity.Collections
             /// <param name="element">The element.</param>
             /// <returns><see langword="true"/> if the quadtree node contains <see cref="IQuadtreeElement{TPosition}.Position"/> of <paramref name="element"/>; otherwise <see langword="false"/>.</returns>
             /// <exception cref="ArgumentNullException"><paramref name="element"/> is <see langword="null"/>.</exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public bool Contains(IQuadtreeElement<TElementPosition> element)
             {
                 if (element is null)
@@ -316,7 +276,6 @@ namespace Aurora.Unity.Collections
             /// </summary>
             /// <param name="elementPosition">The position.</param>
             /// <returns><see langword="true"/> if the quadtree node contains <paramref name="elementPosition"/>; otherwise <see langword="false"/>.</returns>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public bool Contains(TElementPosition elementPosition)
             {
                 return Contains(_aabb2, elementPosition);
@@ -335,7 +294,6 @@ namespace Aurora.Unity.Collections
             /// </summary>
             /// <param name="results">The list used to hold the results.</param>
             /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void GetElements(List<IQuadtreeElement<TElementPosition>> results)
             {
                 if (results is null)
@@ -351,7 +309,6 @@ namespace Aurora.Unity.Collections
             /// <param name="results">The list used to hold the results.</param>
             /// <typeparam name="T">The type of the child elements.</typeparam>
             /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void GetElements<T>(List<T> results) where T : IQuadtreeElement<TElementPosition>
             {
                 if (results is null)
@@ -373,7 +330,6 @@ namespace Aurora.Unity.Collections
             /// <param name="results">The array used to hold the results.</param>
             /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
             /// <exception cref="ArgumentException">The length of <paramref name="results"/> is less than 4, so the results cannot be stored in it.</exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void GetChildren(Node[] results)
             {
                 if (results is null)
@@ -399,7 +355,6 @@ namespace Aurora.Unity.Collections
             /// <param name="results">The list used to hold the results.</param>
             /// <exception cref="ArgumentOutOfRangeException">Any component of <paramref name="center"/> is not a number or is infinity, or <paramref name="radius"/> is not a number or is negative or is positive infinity.</exception>
             /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void GetElementsInCircle(
                 Vector2                                  center,
                 float                                    radius,
@@ -456,7 +411,6 @@ namespace Aurora.Unity.Collections
             /// <param name="results">The list used to hold the results.</param>
             /// <exception cref="ArgumentOutOfRangeException">Any component of <paramref name="aabb2"/> is not a number or is infinity.</exception>
             /// <exception cref="ArgumentNullException"><paramref name="results"/> is <see langword="null"/>.</exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void GetElementsInAabb2(Aabb2 aabb2, List<IQuadtreeElement<TElementPosition>> results)
             {
                 if (aabb2.MinX is float.NaN || float.IsInfinity(aabb2.MinX) || aabb2.MaxX is float.NaN ||
@@ -607,7 +561,6 @@ namespace Aurora.Unity.Collections
             /// <br/>
             /// Please use the latest value of the parameter at the time <see cref="IQuadtreeElement{TPosition}.SetOwner"/> was executed.
             /// </exception>
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void Remove(IQuadtreeElement<TElementPosition> element)
             {
                 if (element is null)
@@ -622,7 +575,6 @@ namespace Aurora.Unity.Collections
                 OnElementRemoved();
             }
 
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             private void OnElementRemoved()
             {
                 if (Count > _tree._maxElements)

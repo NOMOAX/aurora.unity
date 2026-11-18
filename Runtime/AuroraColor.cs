@@ -85,7 +85,6 @@ namespace Aurora.Unity
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private AuroraColor(int rgba)
         {
             Unsafe.SkipInit(out this);
@@ -99,7 +98,6 @@ namespace Aurora.Unity
         /// <param name="g">Green.</param>
         /// <param name="b">Blue.</param>
         /// <param name="a">Alpha.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public AuroraColor(byte r, byte g, byte b, byte a = byte.MaxValue) : this(r | (g << 8) | (b << 16) | (a << 24))
         {
         }
@@ -254,7 +252,6 @@ namespace Aurora.Unity
         }
 
         /// <inheritdoc />
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool Equals(AuroraColor other)
         {
             return _rgba == other._rgba;

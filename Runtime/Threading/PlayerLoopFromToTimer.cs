@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using Aurora.Interpolations;
 using Aurora.Unity.PlayerLoop;
@@ -67,7 +66,6 @@ namespace Aurora.Unity.Threading
         /// <inheritdoc />
         public bool Running
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
                 lock (_lock)
@@ -76,7 +74,6 @@ namespace Aurora.Unity.Threading
                     return _running;
                 }
             }
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 lock (_lock)
@@ -107,7 +104,6 @@ namespace Aurora.Unity.Threading
         /// <inheritdoc />
         public double From
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
                 lock (_lock)
@@ -116,7 +112,6 @@ namespace Aurora.Unity.Threading
                     return _from;
                 }
             }
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 lock (_lock)
@@ -130,7 +125,6 @@ namespace Aurora.Unity.Threading
         /// <inheritdoc />
         public double To
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
                 lock (_lock)
@@ -139,7 +133,6 @@ namespace Aurora.Unity.Threading
                     return _to;
                 }
             }
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 lock (_lock)
@@ -153,7 +146,6 @@ namespace Aurora.Unity.Threading
         /// <inheritdoc />
         public double Time
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
                 lock (_lock)
@@ -162,7 +154,6 @@ namespace Aurora.Unity.Threading
                     return _time;
                 }
             }
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 lock (_lock)
@@ -176,7 +167,6 @@ namespace Aurora.Unity.Threading
         /// <inheritdoc />
         public double TimeTruncated
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
                 lock (_lock)
@@ -190,7 +180,6 @@ namespace Aurora.Unity.Threading
         /// <inheritdoc />
         public double Progress
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
                 lock (_lock)
@@ -199,7 +188,6 @@ namespace Aurora.Unity.Threading
                     return _progress;
                 }
             }
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             set
             {
                 lock (_lock)
@@ -212,7 +200,6 @@ namespace Aurora.Unity.Threading
 
         private double DeltaTime
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
                 return _useUnscaledTime switch
@@ -291,25 +278,21 @@ namespace Aurora.Unity.Threading
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void OnTimeChanged(in FromToTimerValueChangedEventArgs args)
         {
             _timeChanged?.Invoke(this, in args);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void OnTimeTruncatedChanged(in FromToTimerValueChangedEventArgs args)
         {
             _timeTruncatedChanged?.Invoke(this, in args);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void OnProgressChanged(in FromToTimerValueChangedEventArgs args)
         {
             _progressChanged?.Invoke(this, in args);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void OnCompleted()
         {
             _completed?.Invoke(this);
@@ -330,7 +313,6 @@ namespace Aurora.Unity.Threading
             ((PlayerLoopFromToTimer)timer).OnProgressChanged(in args);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void SetFrom(FromToTimerValueChangingCausation causation, double value)
         {
             if (value is double.NaN || double.IsInfinity(value))
@@ -358,7 +340,6 @@ namespace Aurora.Unity.Threading
             SetValueAndRaiseEvent(this, causation, ref _progress, newProgress, ProgressChangedEventHandler);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void SetTo(FromToTimerValueChangingCausation causation, double value)
         {
             if (value is double.NaN)
@@ -386,7 +367,6 @@ namespace Aurora.Unity.Threading
             SetValueAndRaiseEvent(this, causation, ref _progress, newProgress, ProgressChangedEventHandler);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void SetTime(FromToTimerValueChangingCausation causation, double value)
         {
             if (value is double.NaN)
@@ -409,7 +389,6 @@ namespace Aurora.Unity.Threading
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void SetProgress(FromToTimerValueChangingCausation causation, double value)
         {
             if (value is double.NaN or < 0 or > 1)
@@ -482,7 +461,6 @@ namespace Aurora.Unity.Threading
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void ThrowIfDisposed()
         {
             if (_disposed)
@@ -491,19 +469,16 @@ namespace Aurora.Unity.Threading
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double MoveTowards(double current, double target, double maxDelta)
         {
             return Math.Abs(target - current) <= maxDelta ? target : current + Sign(target - current) * maxDelta;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double Sign(double f)
         {
             return f >= 0 ? 1 : -1;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double ClampTime(double time, double from, double to)
         {
             return from < to
@@ -522,13 +497,11 @@ namespace Aurora.Unity.Threading
                            : value;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double GetProgress(double from, double to, double time)
         {
             return InterpolationUtility.InverseLinearInterpolate(from, to, time, 1);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double Lerp(double from, double to, double progress)
         {
             if (!double.IsInfinity(to))
@@ -538,7 +511,6 @@ namespace Aurora.Unity.Threading
             return progress == 0 ? from : to;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static bool SetValueAndRaiseEvent(
             IFromToTimer                        timer,
             FromToTimerValueChangingCausation   causation,

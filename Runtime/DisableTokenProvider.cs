@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using System.Threading;
 using Aurora.Unity.Diagnostics;
 using UnityEngine;
@@ -20,7 +19,6 @@ namespace Aurora.Unity
         /// </summary>
         internal CancellationToken CancellationToken
         {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get
             {
                 if (_cancellationTokenSource != null)

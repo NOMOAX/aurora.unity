@@ -2,7 +2,6 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using Aurora.Diagnostics;
 using Aurora.IO;
@@ -631,7 +630,6 @@ namespace Aurora.UnityEditor
         /// <returns><see langword="true"/> if <paramref name="property"/> contains child members; otherwise <see langword="false"/>.</returns>
         /// <remarks>Can be used with <see cref="EditorGUI.PropertyField(Rect,SerializedProperty,GUIContent,bool)"/> and <see cref="EditorGUI.GetPropertyHeight(SerializedProperty,GUIContent,bool)"/></remarks>
         /// <seealso cref="EditorGUILayout.IsChildrenIncluded"/>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool IsChildrenIncluded(SerializedProperty property)
         {
             return property.propertyType switch
@@ -648,7 +646,6 @@ namespace Aurora.UnityEditor
         /// <param name="symbol">The preprocessor symbol.</param>
         /// <exception cref="ArgumentNullException"><paramref name="symbol"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException"><paramref name="symbol"/> is not a valid preprocessor symbol.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void ThrowIfSymbolInvalid(string symbol)
         {
             if (symbol is null)
@@ -667,7 +664,6 @@ namespace Aurora.UnityEditor
         /// </summary>
         /// <param name="guid">The Unity global unique identifier.</param>
         /// <returns><see langword="true"/> if <paramref name="guid"/> is a valid Unity global unique identifier; otherwise <see langword="false"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool IsGuidValid(string guid)
         {
             return GUID.TryParse(guid, out _);
@@ -678,7 +674,6 @@ namespace Aurora.UnityEditor
         /// </summary>
         /// <param name="guid">The Unity global unique identifier.</param>
         /// <returns><see langword="true"/> if <paramref name="guid"/> is a valid Unity global unique identifier; otherwise <see langword="false"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool IsGuidValid(GUID guid)
         {
             return !guid.Empty();

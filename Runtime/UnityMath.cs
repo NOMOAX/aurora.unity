@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using Aurora.Interpolations;
 using UnityEngine;
 
@@ -15,7 +14,6 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="angle">The angle, in radians.</param>
         /// <returns>A plane vector whose <see cref="Vector2.x"/> component is the cosine of <paramref name="angle"/> and whose <see cref="Vector2.y"/> component is the sine of <paramref name="angle"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 CosSin(float angle)
         {
             return new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
@@ -27,7 +25,6 @@ namespace Aurora.Unity
         /// <param name="pixelAdjustedRect">The rectangle.</param>
         /// <param name="point">The point.</param>
         /// <returns>The normalized position of <paramref name="point"/> within <paramref name="pixelAdjustedRect"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector4 GetUV(Rect pixelAdjustedRect, Vector2 point)
         {
             return PointToNormalizedUnclamped(pixelAdjustedRect, point);
@@ -40,7 +37,6 @@ namespace Aurora.Unity
         /// <param name="b">The end value for the linear interpolation.</param>
         /// <param name="t">The interpolation. Each of its components will be used to interpolate the corresponding component of <paramref name="a"/> and <paramref name="b"/>.</param>
         /// <returns>The result of the linear interpolation.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 LerpUnclamped(Vector2 a, Vector2 b, Vector2 t)
         {
             return new Vector2(Mathf.LerpUnclamped(a.x, b.x, t.x), Mathf.LerpUnclamped(a.y, b.y, t.y));
@@ -53,7 +49,6 @@ namespace Aurora.Unity
         /// <param name="b">The end value for the linear interpolation.</param>
         /// <param name="t">The interpolation. Each of its components will be used to interpolate the corresponding component of <paramref name="a"/> and <paramref name="b"/>.</param>
         /// <returns>The result of the linear interpolation.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector3 LerpUnclamped(Vector3 a, Vector3 b, Vector3 t)
         {
             return new Vector3(
@@ -70,7 +65,6 @@ namespace Aurora.Unity
         /// <param name="b">The end value for the linear interpolation.</param>
         /// <param name="t">The interpolation. Each of its components will be used to interpolate the corresponding component of <paramref name="a"/> and <paramref name="b"/>.</param>
         /// <returns>The result of the linear interpolation.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector4 LerpUnclamped(Vector4 a, Vector4 b, Vector4 t)
         {
             return new Vector4(
@@ -84,7 +78,6 @@ namespace Aurora.Unity
         /// <summary>
         /// Similar to <see cref="Rect.NormalizedToPoint"/>, but does not clamp each component of the return value to the [0, 1] range.
         /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 NormalizedToPointUnclamped(Rect rectangle, Vector2 normalizedRectCoordinates)
         {
             return new Vector2(
@@ -96,7 +89,6 @@ namespace Aurora.Unity
         /// <summary>
         /// Similar to <see cref="Rect.PointToNormalized"/>, but does not clamp each component of the return value to the [0, 1] range.
         /// </summary>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 PointToNormalizedUnclamped(Rect rectangle, Vector2 point)
         {
             return new Vector2(
@@ -116,7 +108,6 @@ namespace Aurora.Unity
         /// <remarks>
         /// The barycentric coordinates on a triangle are 3 values, generally written as α, β, γ; here a <see cref="Vector3"/> value aggregates them.
         /// </remarks>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector3 GetBarycentricCoordinatesOfTriangle(Vector3 p, Vector3 a, Vector3 b, Vector3 c)
         {
             var u     = b - a;
@@ -143,7 +134,6 @@ namespace Aurora.Unity
         /// Due to the imprecision of floating-point numbers, error is difficult to avoid; adjust this value according to the actual situation.
         /// </param>
         /// <returns>Determines whether the point whose barycentric coordinates (of itself or its projection) on the triangle are <paramref name="barycentricCoordinates"/> is inside the triangle.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool IsPointInsideTriangle(Vector3 barycentricCoordinates, float error = 0.00001f)
         {
             var alpha = barycentricCoordinates.x;
@@ -161,7 +151,6 @@ namespace Aurora.Unity
         /// <returns><see langword="true"/> if <paramref name="point"/> is inside the polygon formed by <paramref name="polygonVertices"/>; otherwise <see langword="false"/>.</returns>
         /// <exception cref="System.ArgumentNullException"><paramref name="polygonVertices"/> is <see langword="null"/>.</exception>
         /// <exception cref="System.ArgumentException">The length of <paramref name="polygonVertices"/> is less than 3 (cannot form a polygon).</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool IsPointInsidePolygon(Vector2 point, IList<Vector2> polygonVertices)
         {
             IInclusionOfAPointInAPolygonAlgorithm inclusionOfAPointInAPolygonAlgorithm = new WindingNumber();

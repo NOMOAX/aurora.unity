@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using Aurora.Unity.PlayerLoop;
 using UnityEngine;
@@ -132,13 +131,8 @@ namespace Aurora.Unity.Threading
             Launch();
         }
 
-        private static double UnityTime
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => Time.unscaledTimeAsDouble;
-        }
+        private static double UnityTime { get => Time.unscaledTimeAsDouble; }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void ThrowIfDueTimeOrPeriodIsInvalid(TimeSpan dueTimeOrPeriod, string paramName)
         {
             if (dueTimeOrPeriod == Timeout.InfiniteTimeSpan || dueTimeOrPeriod >= TimeSpan.Zero &&
@@ -149,7 +143,6 @@ namespace Aurora.Unity.Threading
             throw new ArgumentOutOfRangeException(paramName);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private bool Launch()
         {
             if (_dueTime == TimeSpan.Zero)
@@ -194,7 +187,6 @@ namespace Aurora.Unity.Threading
             return true;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void InvokeCallback()
         {
             _callback(this, _state);

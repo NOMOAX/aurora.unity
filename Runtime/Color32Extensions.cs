@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Aurora.Unity
@@ -17,7 +16,6 @@ namespace Aurora.Unity
         /// <param name="g">Green.</param>
         /// <param name="b">Blue.</param>
         /// <param name="a">Alpha.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void Deconstruct(this Color32 color, out byte r, out byte g, out byte b, out byte a)
         {
             r = color.r;
@@ -33,7 +31,6 @@ namespace Aurora.Unity
         /// <param name="h">Hue.</param>
         /// <param name="s">Saturation.</param>
         /// <param name="v">Value.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void Deconstruct(this Color32 color, out float h, out float s, out float v)
         {
             Color.RGBToHSV(color, out h, out s, out v);
@@ -44,7 +41,6 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="color">The color.</param>
         /// <returns><see langword="true"/> if the R, G, and B values of <paramref name="color"/> are all equal; otherwise <see langword="false"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool IsHUndefined(this Color32 color)
         {
             return color.r == color.g && color.r == color.b;
@@ -57,7 +53,6 @@ namespace Aurora.Unity
         /// <param name="h">The hue.</param>
         /// <returns>The new color.</returns>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="h"/> is not in the [0, 1] range.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Color32 WithH(this Color32 color, float h)
         {
             if (h is float.NaN or < 0 or > 1)
@@ -75,7 +70,6 @@ namespace Aurora.Unity
         /// <param name="result">The new color.</param>
         /// <returns><see langword="true"/> if the new color is different from <paramref name="color"/>; otherwise <see langword="false"/>.</returns>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="h"/> is not in the [0, 1] range.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool TryWithH(this Color32 color, float h, out Color32 result)
         {
             if (h is float.NaN or < 0 or > 1)
@@ -86,7 +80,6 @@ namespace Aurora.Unity
             return color.r != result.r || color.g != result.g || color.b != result.b;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Color32 InternalWithH(Color32 color, float h)
         {
             if (color.IsHUndefined())

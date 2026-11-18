@@ -1,6 +1,5 @@
 using System;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Aurora.Unity
@@ -21,7 +20,6 @@ namespace Aurora.Unity
         /// <param name="asyncOperation">The asynchronous operation.</param>
         /// <returns><see langword="true"/> if <paramref name="asyncOperation"/> has been disposed; otherwise, <see langword="false"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="asyncOperation"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool IsDisposed(AsyncOperation asyncOperation)
         {
             if (asyncOperation == null)
@@ -31,7 +29,6 @@ namespace Aurora.Unity
             return InternalIsDisposed(asyncOperation);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static bool InternalIsDisposed(AsyncOperation asyncOperation)
         {
             var ptr = (IntPtr)PtrFieldInfo.GetValue(asyncOperation);

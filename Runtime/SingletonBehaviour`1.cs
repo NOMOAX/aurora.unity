@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using Aurora.Diagnostics;
 using UnityEngine;
 
@@ -22,11 +21,7 @@ namespace Aurora.Unity
         /// Gets the single instance of <typeparamref name="T"/>.
         /// </summary>
         /// <remarks>The instance is assigned when it awakes, or when <see cref="FindInstance"/> is explicitly called.</remarks>
-        public static T Instance
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _instance;
-        }
+        public static T Instance { get => _instance; }
 
         /// <summary>
         /// Explicitly finds the single instance of <typeparamref name="T"/> in the scene, including inactive objects.
@@ -102,7 +97,6 @@ namespace Aurora.Unity
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void ThrowIfNotPlaying()
         {
             if (!UnityEnvironment.IsPlaying)
@@ -117,7 +111,6 @@ namespace Aurora.Unity
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void ThrowIfInstanceAlreadyExists()
         {
             if (_instance)
@@ -126,7 +119,6 @@ namespace Aurora.Unity
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void ThrowInvalidOperationExceptionForAnotherInstanceAlreadyExists()
         {
             throw new InvalidOperationException($"Another instance of the singleton {typeof(T).Name} already exists.");

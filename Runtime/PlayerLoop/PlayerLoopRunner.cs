@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Aurora.Diagnostics;
 using Aurora.Interpolations;
 using UnityEngine;
@@ -27,7 +26,6 @@ namespace Aurora.Unity.PlayerLoop
             _trimTime = GetNextTrimTime(Time.realtimeSinceStartupAsDouble);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static double GetNextTrimTime(double currentTime)
         {
             return currentTime + InterpolationUtility.LinearInterpolate(60, 120, AuroraRandom.Instance.NextDouble());

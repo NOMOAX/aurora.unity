@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Aurora.Threading;
@@ -289,7 +288,6 @@ namespace Aurora.Unity.Threading.Tasks
                 }
             }
 
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             private void CompleteOrRegister()
             {
                 if (_asyncOperation.isDone)
@@ -307,7 +305,6 @@ namespace Aurora.Unity.Threading.Tasks
                 Complete();
             }
 
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             private void Complete()
             {
                 if (TrySetResult(new VoidResult()))
@@ -387,7 +384,6 @@ namespace Aurora.Unity.Threading.Tasks
             return InternalDelay(delay, playerLoopPhase, cancellationToken);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Task InternalDelay(
             TimeSpan          delay,
             PlayerLoopPhase   playerLoopPhase,
@@ -436,7 +432,6 @@ namespace Aurora.Unity.Threading.Tasks
                 }
             }
 
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             private void Complete()
             {
                 if (TrySetResult(new VoidResult()))
@@ -524,7 +519,6 @@ namespace Aurora.Unity.Threading.Tasks
             return InternalDelayUnityTime(delay, unscaled, playerLoopPhase, cancellationToken);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Task InternalDelayUnityTime(
             TimeSpan          delay,
             bool              unscaled,
@@ -585,7 +579,6 @@ namespace Aurora.Unity.Threading.Tasks
                 }
             }
 
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             private void Complete()
             {
                 if (TrySetResult(new VoidResult()))
@@ -671,7 +664,6 @@ namespace Aurora.Unity.Threading.Tasks
             return InternalDelayFrame(frameCount, playerLoopPhase, cancellationToken);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Task InternalDelayFrame(
             int               frameCount,
             PlayerLoopPhase   playerLoopPhase,
@@ -713,7 +705,6 @@ namespace Aurora.Unity.Threading.Tasks
                 }
             }
 
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             private void Complete()
             {
                 if (TrySetResult(new VoidResult()))
@@ -766,7 +757,6 @@ namespace Aurora.Unity.Threading.Tasks
 
         #endregion
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void ThrowIfDelayIsInvalid(TimeSpan delay, string paramName)
         {
             if (delay == Timeout.InfiniteTimeSpan ||
@@ -777,7 +767,6 @@ namespace Aurora.Unity.Threading.Tasks
             throw new ArgumentOutOfRangeException(paramName);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void ThrowIfDelayFrameCountIsInvalid(int frameCount, string paramName)
         {
             if (frameCount is -1 or >= 0)

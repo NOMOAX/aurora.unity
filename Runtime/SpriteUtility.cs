@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Aurora.Unity
@@ -16,7 +15,6 @@ namespace Aurora.Unity
         /// <param name="normalizedPosition">The normalized position.</param>
         /// <returns>The position in <paramref name="sprite"/>'s local coordinate system of the point whose normalized position in <paramref name="sprite"/> is <paramref name="normalizedPosition"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="sprite"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 NormalizedToLocalPosition(Sprite sprite, Vector2 normalizedPosition)
         {
             if (!sprite)
@@ -26,7 +24,6 @@ namespace Aurora.Unity
             return InternalNormalizedToLocalPosition(sprite, normalizedPosition);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static Vector2 InternalNormalizedToLocalPosition(Sprite sprite, Vector2 normalizedPosition)
         {
             var rect                  = new Rect(-sprite.pivot, sprite.rect.size);

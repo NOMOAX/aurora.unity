@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using Aurora.Unity.PlayerLoop;
 using UnityEngine;
@@ -132,20 +131,11 @@ namespace Aurora.Unity.Threading
             Launch();
         }
 
-        private static int UnityFrameCount
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => Time.frameCount;
-        }
+        private static int UnityFrameCount { get => Time.frameCount; }
 
         /// <remarks>When accessing this property, <see cref="_period"/> is either positive or 0.</remarks>
-        private int PeriodZeroIsOne
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _period != 0 ? _period : 1;
-        }
+        private int PeriodZeroIsOne { get => _period != 0 ? _period : 1; }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void ThrowIfDueCountOrPeriodIsInvalid(int dueCountOrPeriod, string paramName)
         {
             if (dueCountOrPeriod is -1 or >= 0)
@@ -155,7 +145,6 @@ namespace Aurora.Unity.Threading
             throw new ArgumentOutOfRangeException(paramName);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private bool Launch()
         {
             if (_dueCount == 0)
@@ -200,7 +189,6 @@ namespace Aurora.Unity.Threading
             return true;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void Trigger()
         {
             _callback(this, _state);

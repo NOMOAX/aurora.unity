@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using System.Net;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Aurora.Unity.CompilerServices;
@@ -235,7 +234,6 @@ namespace Aurora.Unity
             throw new ObjectDisposedException(unityWebRequest.GetType().FullName);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static bool InternalIsDisposed(UnityWebRequest unityWebRequest)
         {
             var ptr = (IntPtr)PtrFieldInfo.GetValue(unityWebRequest);

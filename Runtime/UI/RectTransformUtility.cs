@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using Aurora.Pooling;
 using UnityEngine;
 using UnityEngine.UI;
@@ -1400,7 +1399,6 @@ namespace Aurora.Unity.UI
 
         #endregion
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Vector2 InternalGetLocalPoint(RectTransform rectTransform, Vector2 normalizedRectCoordinates)
         {
             var rect       = rectTransform.rect;
@@ -1408,7 +1406,6 @@ namespace Aurora.Unity.UI
             return localPoint;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Vector3 InternalGetWorldPoint(
             RectTransform rectTransform,
             Vector2       normalizedRectCoordinates,
@@ -1419,26 +1416,22 @@ namespace Aurora.Unity.UI
             return worldPoint;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Vector2 GetParentSize(RectTransform rectTransform)
         {
             var parentRect = rectTransform.parent as RectTransform;
             return parentRect ? parentRect.rect.size : Vector2.zero;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static bool ShouldDoIntSnapping(Component component)
         {
             return component.GetComponentInParent<Canvas>() is { renderMode: not RenderMode.WorldSpace };
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Vector3 GetReferenceCorner(RectTransform rectTransform)
         {
             return (Vector3)rectTransform.rect.min + rectTransform.localPosition;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static bool ContainsActiveAndEnabledBehaviour(List<Component> components)
         {
             return components.FindIndex(PredicateIsActiveAndEnabledBehaviour) >= 0;

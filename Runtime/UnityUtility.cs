@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -69,7 +68,6 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="object">The Unity object.</param>
         /// <exception cref="System.ArgumentNullException"><paramref name="object"/> is <see langword="null"/>.</exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void OptimizeName(Object @object)
         {
             if (@object is null)
@@ -100,7 +98,6 @@ namespace Aurora.Unity
         /// If the specified game object is the current selected game object of the current event system, sets the current selected game object of the event system to <see langword="null"/>.
         /// </summary>
         /// <param name="gameObject">The game object.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void DeselectEventSystemCurrentSelectedGameObject(GameObject gameObject)
         {
             InternalDeselectEventSystemCurrentSelectedGameObject(gameObject, EventSystem.current);
@@ -111,13 +108,11 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="gameObject">The game object.</param>
         /// <param name="eventSystem">The event system.</param>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void DeselectEventSystemCurrentSelectedGameObject(GameObject gameObject, EventSystem eventSystem)
         {
             InternalDeselectEventSystemCurrentSelectedGameObject(gameObject, eventSystem);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void InternalDeselectEventSystemCurrentSelectedGameObject(
             Object      gameObject,
             EventSystem eventSystem)

@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using Aurora.Unity.PlayerLoop;
 using UnityEngine;
 
@@ -83,7 +82,6 @@ namespace Aurora.Unity
             PlayerLoopUtility.AddPlayerLoopItem(this, _playerLoopPhase);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static bool IsBaseScreenOrientation(ScreenOrientation screenOrientation)
         {
             return screenOrientation switch

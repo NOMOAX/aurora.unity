@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Aurora.Unity
@@ -58,7 +57,6 @@ namespace Aurora.Unity
             return 0;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static float CrossZ(Vector2 left, Vector2 right)
         {
             return left.x * right.y - left.y * right.x;

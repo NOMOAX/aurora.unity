@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using Aurora.Diagnostics;
@@ -46,7 +45,6 @@ namespace Aurora.Unity
         /// </summary>
         /// <param name="logLevel">The log level.</param>
         /// <returns>The method that performs the write if a write is needed; otherwise <see langword="null"/>.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Action<object> GetLogAction(LogLevel logLevel)
         {
             return logLevel switch
@@ -66,7 +64,6 @@ namespace Aurora.Unity
         /// <param name="value">The object to write.</param>
         /// <param name="logLevel">The log level.</param>
         /// <returns>The actual string that is written.</returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private string GetLogString(object value, LogLevel logLevel)
         {
             var stringBuilder = PredefinedPools.StringBuilder.Get();
@@ -102,7 +99,6 @@ namespace Aurora.Unity
         }
 
 #if UNITY_EDITOR
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static string GetHtmlColor(LogLevel logLevel)
         {
             var stringBuilder = PredefinedPools.StringBuilder.Get();
@@ -120,7 +116,6 @@ namespace Aurora.Unity
 #endif
 
 #if UNITY_EDITOR
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static Color32 GetColor(LogLevel logLevel)
         {
             return logLevel switch
@@ -160,7 +155,6 @@ namespace Aurora.Unity
         {
             private StringBuilder _stringBuilder;
 
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             internal BoldScope(StringBuilder stringBuilder)
             {
                 _stringBuilder = stringBuilder;
@@ -185,7 +179,6 @@ namespace Aurora.Unity
         {
             private StringBuilder _stringBuilder;
 
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             internal ColorScope(StringBuilder stringBuilder, string htmlColor)
             {
                 _stringBuilder = stringBuilder;

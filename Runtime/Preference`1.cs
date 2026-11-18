@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using Aurora.Pooling;
 using UnityEngine;
 
@@ -30,11 +29,7 @@ namespace Aurora.Unity
         /// <summary>
         /// The key.
         /// </summary>
-        public string Key
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get => _key;
-        }
+        public string Key { get => _key; }
 
         /// <summary>
         /// Determines whether <see cref="Key"/> exists in <see cref="PlayerPrefs"/>.

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Aurora.Unity.CompilerServices;
@@ -105,7 +104,6 @@ namespace Aurora.Unity
             return unityWebRequest;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static bool SetContentType(UploadHandler uploadHandler, HttpHeaders headers)
         {
             if (!headers.TryGetValues(ContentTypeName, out var values))
@@ -116,7 +114,6 @@ namespace Aurora.Unity
             return true;
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void SetHeadersExceptContentType(UnityWebRequest unityWebRequest, HttpHeaders headers)
         {
             foreach (var (name, values) in headers)
@@ -129,7 +126,6 @@ namespace Aurora.Unity
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void SetHeaders(UnityWebRequest unityWebRequest, HttpHeaders headers)
         {
             foreach (var (name, values) in headers)
@@ -138,19 +134,16 @@ namespace Aurora.Unity
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void SetHeader(UnityWebRequest unityWebRequest, string name, IEnumerable<string> values)
         {
             SetHeader(unityWebRequest, name, CombineValues(values));
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void SetHeader(UnityWebRequest unityWebRequest, string name, string value)
         {
             unityWebRequest.SetRequestHeader(name, value);
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static string CombineValues(IEnumerable<string> values)
         {
             return string.Join(", ", values);
